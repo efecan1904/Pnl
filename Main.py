@@ -8,7 +8,7 @@ from flask import Flask, request, session, redirect, jsonify, abort, render_temp
 from werkzeug.security import generate_password_hash, check_password_hash
 
 TOKEN = os.environ.get("BOT_TOKEN") or "9255928427:AAE0cuy11eSRrywGnDq1lNRn-tu9SXg-yE4"
-BASE = os.environ.get("BASE_URL", "http://localhost:8000").rstrip("/")
+BASE = (os.environ.get("BASE_URL") or os.environ.get("RENDER_EXTERNAL_URL") or "http://localhost:8000").rstrip("/")
 DB = os.environ.get("DB_PATH", "keys.db")
 MAX_PANELS = 3
 UNITS = {"dk": 60, "s": 3600, "g": 86400, "h": 604800, "a": 2592000}
