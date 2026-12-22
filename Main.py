@@ -403,8 +403,16 @@ def block_banned():
     if slug and q("SELECT 1 FROM panels p JOIN banned b ON b.id=p.owner WHERE p.slug=?", slug):
         abort(403)
 
+def keep_awake(url):
+    while True:
+        time.sleep(300)
+        try: requests.get(url, timeout=30)
+        except Exception: print("Uyanık tutma isteği başarısız")
+
 if __name__ == "__main__":
     from waitress import serve
+    if os.environ.get("RENDER_EXTERNAL_URL"):
+        threading.Thread(target=keep_awake, args=(os.environ["RENDER_EXTERNAL_URL"],), daemon=True).start()
     if TOKEN: threading.Thread(target=bot, daemon=True).start()
     else: print("BOT_TOKEN yok, sadece web çalışıyor.")
     serve(app, host="0.0.0.0", port=int(os.environ.get("PORT", 8000)),
